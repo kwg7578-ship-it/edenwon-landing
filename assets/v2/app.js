@@ -52,6 +52,20 @@
       if (n) n.textContent = me ? Tf("{0}님", me.name) : "";
     });
   }
+  /* 11-28 LIVEFIX(대표 결정): 비회원에게만 쓰는 안내(data-anon-only — 장바구니 «로그인하면 소속 할인과…»·주문 조회 «로그인하면 지금까지의 주문을…»)는
+     로그인 회원이면 숨김 — 판단은 머리글과 같은 Member.ready. 숨기기 전에 바깥 칸 높이를 최소 높이로 잡아 그 아래 화면이 올라오지 않게. 비회원은 그대로 */
+  function hideAnonOnly(me) {
+    if (!me) return;
+    document.querySelectorAll("[data-anon-only]").forEach(function (el) {
+      var box = el.parentElement;
+      if (box && box.offsetHeight) box.style.minHeight = box.offsetHeight + "px";
+      el.hidden = true;
+    });
+    document.querySelectorAll("[data-member-text]").forEach(function (el) {   // 같은 자리 글 바꾸기(주문 조회 — 대표 11-28 ②): 높이가 줄지 않게 지금 높이를 최소 높이로
+      if (el.offsetHeight) el.style.minHeight = el.offsetHeight + "px";
+      el.textContent = el.getAttribute("data-member-text");
+    });
+  }
   function loginHref() {
     return root() + "account/login.html?next=" + encodeURIComponent(location.pathname + location.search);
   }
@@ -60,7 +74,7 @@
     var onAcct = /\/account\//.test(location.pathname);
     if (!onAcct) document.querySelectorAll("[data-hd-login], [data-dr-login]").forEach(function (a) { a.href = loginHref(); });
     Member.ready = acall("GET", "/api/v2/me").then(function (j) {
-      Member.me = j && j.ok && j.member ? j.member : null; paintMember(Member.me); return Member.me;
+      Member.me = j && j.ok && j.member ? j.member : null; paintMember(Member.me); hideAnonOnly(Member.me); return Member.me;
     }, function () { return null; });
     document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-logout]");
@@ -1541,19 +1555,28 @@
     render();
   }
 
-  /* ── 상세 «회원가»(2-B-2): 로그인 회원이면 내 소속의 할인가·남은 수량, 아니면 로그인 안내(돌아올 주소 포함) ── */
+  /* ── 상세 «회원가»(2-B-2): 로그인 회원이면 내 소속의 할인가·남은 수량, 아니면 로그인 안내(돌아올 주소 포함) ──
+     11-28 LIVEFIX(대표 15:48): 로그인 판단은 머리글과 같은 Member.ready — 회원이면 비회원 안내는 늘 숨김.
+     내 회원가 줄이 없는 상품(일반 회원·할인 없는 상품)·가격 조회 실패면 사실값 «적립» 줄과 같은 글(data-member-note)을 같은 자리·같은 높이로 */
   function initMemberPrice() {
     var lnk = document.querySelector("[data-login-link]"), box = document.querySelector("[data-member-price]");
     var dataEl = document.getElementById("product-data");
     if (!API || !lnk || !box || !dataEl) return;
     lnk.href = loginHref();
     var data = JSON.parse(dataEl.textContent);
+    var swap = function () {   // 같은 자리 바꾸기: 비회원 안내의 높이를 회원 칸의 최소 높이로(한 줄 글이면 밀림 0)
+      box.style.minHeight = lnk.offsetHeight ? lnk.offsetHeight + "px" : "";
+      box.hidden = false; lnk.hidden = true;
+    };
+    var note = function () {
+      var t = box.getAttribute("data-member-note");
+      if (t) { box.textContent = t; swap(); } else lnk.hidden = true;
+    };
     Member.ready.then(function (me) {
       if (!me) return;
       return acall("GET", "/api/v2/account/prices?product=" + encodeURIComponent(data.key)).then(function (j) {
-        if (!j.ok) return;
-        var rows = (j.options || []).filter(function (o) { return o.member; });
-        if (!rows.length) return;
+        var rows = j && j.ok ? (j.options || []).filter(function (o) { return o.member; }) : [];
+        if (!rows.length) { note(); return; }
         box.textContent = "";
         rows.forEach(function (o, i) {
           var m = o.member, t = rows.length > 1 ? o.label + " — " : "";   // 회원가 옵션이 둘 이상이면 옵션 이름을 앞에
@@ -1566,8 +1589,8 @@
           if (i) box.appendChild(document.createElement("br"));
           box.appendChild(document.createTextNode(t));
         });
-        box.hidden = false; lnk.hidden = true;
-      });
+        swap();
+      }, note);   // 가격 조회 실패해도 회원에게 비회원 안내는 남기지 않음
     }, function () {});
   }
 
