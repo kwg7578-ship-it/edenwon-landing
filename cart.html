@@ -162,7 +162,10 @@
       <li data-anon-only>로그인하면 소속 할인과 적립금이 자동으로 적용됩니다.</li>
       <li>품절된 상품은 주문서에 포함하지 않습니다.</li>
     </ul>
-  </div>
+  </div><script>(function(){var g=document.querySelector("[data-cart-page]"),n=0;try{var v=JSON.parse(localStorage.getItem("edenwon_cart_v2")||"[]");n=Array.isArray(v)?v.length:0}catch(e){}
+if(!g)return;var f=g.querySelector("[data-cart-full]"),m=g.querySelector("[data-cart-empty]"),l=g.querySelector("[data-cart-list]"),t=document.getElementById("cart-row");
+if(!n){m.hidden=false;return}f.hidden=false;for(var i=0;i<n&&i<50;i++){var r=t.content.firstElementChild.cloneNode(true);r.setAttribute("aria-hidden","true");r.style.visibility="hidden";
+r.querySelector(".crow__name").textContent=r.querySelector(".crow__opt").textContent=" ";var u=document.createElement("span");u.className="crow__unit";u.textContent=" ";r.querySelector(".crow__opt").insertAdjacentElement("afterend",u);l.appendChild(r)}})()</script>
 </div>
 </main>
 <footer class="ft">
