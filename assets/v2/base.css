@@ -269,3 +269,35 @@ picture[data-photo-kind="ai"]::after{content:"연출 이미지";position:absolut
 .page-detail picture[data-photo-kind="ai"]::after{display:none}   /* 11-03 대표: 상세는 사진마다 표시 대신 쪽 맨 아래 한 줄(.pd-ainote) */
 .ssum picture[data-photo-kind="ai"]::after{display:none}   /* 11-10 대표: 홈 이야기 요약 카드도 그림마다 딱지 대신 카드 아래 한 줄(.ssum__ainote — <책>.ai_note) */   /* 11-03 대표: 상세는 사진마다 표시 대신 쪽 맨 아래 한 줄(.pd-ainote) */
 .pd-ainote{margin:40px auto 32px;font-size:13px;line-height:1.7;color:var(--muted);text-align:center}   /* 상세 사진 줄 작은 썸네일은 빼고 — 큰 사진에서 보임 */
+/* 11-30 대표 안 (나): AI 상담 글자 칸(assist.js — <html data-assist> 일 때만 생김). 단추·칸 모두 고정 위치(문서 흐름 밖 → 밀림 0) · 색은 토큰 */
+.as-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--primary);color:var(--on-primary);font:inherit;font-size:15px;font-weight:600;box-shadow:var(--shadow-2);cursor:pointer}
+.as-fab[hidden]{display:none}
+.as-fab__dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.as{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-2);padding:18px 18px 14px;box-sizing:border-box}
+.as[hidden]{display:none}
+.as__close{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;color:var(--ink);cursor:pointer}
+.as__hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 40px 10px 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.as__tag{font-size:12px;font-weight:700;color:var(--on-accent);background:var(--accent);padding:2px 8px;border-radius:999px}
+.as__sub{font-size:12px;color:var(--muted)}
+.as__body{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.as__note,.as__wait,.as__pii{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.as__note a{color:var(--ink)}
+.as__q{margin:0;font-size:14px;line-height:1.6;color:var(--muted);padding-left:10px;border-left:2px solid var(--line);overflow-wrap:anywhere}
+.as__say{margin:0;font-size:15px;line-height:1.7;color:var(--ink);overflow-wrap:anywhere}
+.as__quote{margin:0;font-size:14px;line-height:1.6;color:var(--ink);font-variant-numeric:tabular-nums}
+.as__card{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:10px;border:1px solid var(--line)}
+.as__name{font-weight:600}
+.as__price{color:var(--muted);font-variant-numeric:tabular-nums}
+.as__more{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+.as__start{align-self:flex-start;min-height:48px;padding:0 24px}
+.as__form{display:flex;gap:8px}
+.as__form[hidden]{display:none}
+.as__form input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);padding:0 12px;font:inherit;font-size:16px;border-radius:0;background:var(--surface-2);color:var(--ink)}
+.as__send{min-height:48px;padding:0 18px}
+.as__pii{margin-top:8px;font-size:13px}
+.as__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:768px){
+  .page-detail .as-fab,.page-detail .as{bottom:calc(80px + env(safe-area-inset-bottom))}   /* 상세 아래 고정 구매 막대(64px) 위 */
+}
+html.sv-book .as-fab{bottom:calc(76px + env(safe-area-inset-bottom))}   /* 이야기 책 모드 아래 막대 위 */
+@media print{.as-fab,.as{display:none}}

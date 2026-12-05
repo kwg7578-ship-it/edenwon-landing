@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-season="winter" data-season-auto data-ic="xl" data-root="" data-api="https://api.yd-edenwon.com">
+<html lang="ko" data-season="winter" data-season-auto data-ic="xl" data-root="" data-api="https://api.yd-edenwon.com" data-assist>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/v2/motion.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="assets/v2/motion.css"></noscript>
 <link rel="stylesheet" href="assets/v2/type.css"><script type="application/json" id="ed-texts">{"곧 만나요":"영동에덴원\n제철 농산물","다음 수확을 기다리는 작물입니다":"영동에덴원 농산물을 계절별로 만나보세요.","영동 농장 직접 수령":"영동에덴원 방문 or 직접 수령","지금 밭에서 거두는 것":"영동에덴원 농산물","발효퇴비로 기른 땅에서, 풀과 함께 키웠습니다":"발효퇴비와 풀로 만든 토양에서, \n자연농법으로 농산물을 키웠습니다"}</script><script src="assets/v2/app.js" defer></script>
-</head>
+<script src="assets/v2/assist.js" defer></script></head>
 <body class="page-policy">
 <div class="added" id="added" role="dialog" aria-modal="false" aria-labelledby="added-h" hidden>
   <p class="added__h" id="added-h">장바구니에 담았습니다</p>
@@ -105,28 +105,10 @@
       <header class="policy__hero">
         <div class="policy__eyebrow">Privacy Policy</div>
         <h1 class="policy__title">개인정보 처리방침</h1>
-        <p class="policy__meta">최종 개정일 · 2026년 11월 24일 (시행 2026년 12월 1일)</p>
+        <p class="policy__meta">최종 개정일 · 2026년 12월 5일 (시행 2026년 12월 12일)</p>
       </header>
 
       <div class="policy__body">
-
-        <section class="policy__section" id="revision-notice" style="border:1.5px solid #8B6F47;border-radius:12px;padding:18px 20px;">
-          <h2 class="policy__h2">개정 예고</h2>
-          <p><strong>공고일</strong> 2026년 12월 5일 · <strong>시행일</strong> 2026년 12월 12일<br />
-          <strong>개정 사유</strong>: AI 상담 과다 이용 방지(같은 접속 IP의 이용 횟수 제한)를 수집·이용 목적과 보유 기간에 밝힘</p>
-          <ul class="policy__list">
-            <li><strong>제1조 자동 수집 항목</strong><br />
-            현행: 무단 접속·문자 남용 방지를 위해 접속 IP·휴대폰 번호를 서버 비밀키로 변환한 값<br />
-            개정: 무단 접속·문자 남용·AI 상담 과다 이용 방지를 위해 접속 IP·휴대폰 번호를 서버 비밀키로 변환한 값 (원래 값은 저장하지 않음, 기록 후 24시간이 지나면 1시간 이내에 삭제 — 그대로)</li>
-            <li><strong>제2조 수집·이용 목적</strong><br />
-            현행: 무단 접속·인증 문자 남용 방지<br />
-            개정: 무단 접속·인증 문자 남용 방지 · AI 상담 과다 이용 방지</li>
-            <li><strong>제5조의2 보유·이용 기간</strong><br />
-            현행: 회사는 상담 질문·답변을 저장하지 않습니다(이용 건수만 집계).<br />
-            개정: 회사는 상담 질문·답변을 저장하지 않습니다(이용 건수만 집계하며, 과다 이용 방지를 위해 접속 IP를 서버 비밀키로 변환한 값을 기록 후 24시간이 지나면 1시간 이내에 삭제합니다).</li>
-          </ul>
-          <p class="policy__note">수집하는 항목은 늘지 않습니다. 시행일 전까지는 현행 처리방침이 적용됩니다.</p>
-        </section>
 
         <p class="policy__intro">
           농업회사법인 주식회사 에프엔엘바이오푸드(이하 "영동에덴원"이라 합니다)는
@@ -145,7 +127,7 @@
           <ul class="policy__list">
             <li><strong>필수 항목</strong>: 성함, 연락처(이메일 또는 전화번호 중 하나 이상), 문의 내용</li>
             <li><strong>선택 항목</strong>: 소속(회사·기관·단체명)</li>
-            <li><strong>자동 수집 항목</strong>: 접속 일시, IP 주소(서비스 호스팅사 Cloudflare가 보안 목적으로 자동 수집), 무단 접속·문자 남용 방지를 위해 접속 IP·휴대폰 번호를 서버 비밀키로 변환한 값(원래 값은 저장하지 않음, 기록 후 24시간이 지나면 1시간 이내에 삭제)</li>
+            <li><strong>자동 수집 항목</strong>: 접속 일시, IP 주소(서비스 호스팅사 Cloudflare가 보안 목적으로 자동 수집), 무단 접속·문자 남용·AI 상담 과다 이용 방지를 위해 접속 IP·휴대폰 번호를 서버 비밀키로 변환한 값(원래 값은 저장하지 않음, 기록 후 24시간이 지나면 1시간 이내에 삭제)</li>
           </ul>
 
           <p>
@@ -191,7 +173,7 @@
             <li>서비스 이용에 따른 본인 확인 및 의사소통</li>
             <li>회원 가입 의사 확인, 본인 식별·인증, 회원 자격 유지·관리</li>
             <li>소속(기전대학교 재학생·교수, 영동에덴원 회원 등) 확인 및 소속 할인가 적용, 매년 재확인 안내</li>
-            <li>무단 접속·인증 문자 남용 방지</li>
+            <li>무단 접속·인증 문자 남용 방지 · AI 상담 과다 이용 방지</li>
             <li>주문 접수, 입금·결제 확인, 상품 배송 등 계약의 이행 및 적립금 서비스 제공</li>
             <li>(별도 동의한 회원에 한함) 할인 혜택·신제품·제철 농산물 소식 등 광고성 정보의 문자 전송</li>
             <li>분쟁 발생 시 사실관계 확인 및 처리</li>
@@ -268,7 +250,7 @@
             <li><strong>이전 일시 및 방법</strong>: AI 상담 기능 이용 시마다, 암호화된 통신(HTTPS)으로 전송</li>
             <li><strong>이전 항목</strong>: 이용자가 상담 칸에 입력(말·글)한 질문 내용, 장바구니의 상품명·수량. 이름·연락처·주소·주문번호 등 식별정보는 전송하지 않으며, 전송 전 전화번호·주소 형태의 문자는 자동으로 삭제합니다. IP·기기 정보는 전송하지 않고 회사 서버가 대신 전송합니다.</li>
             <li><strong>이전받는 자의 이용 목적</strong>: AI 상담 질문에 대한 답변 생성 (Claude API)</li>
-            <li><strong>보유·이용 기간</strong>: 회사는 상담 질문·답변을 저장하지 않습니다(이용 건수만 집계). Anthropic은 받은 날부터 30일 이내 자동 삭제하며 모델 학습에 사용하지 않습니다. 다만 이용정책 위반으로 판정된 경우 최대 2년 보관될 수 있습니다.</li>
+            <li><strong>보유·이용 기간</strong>: 회사는 상담 질문·답변을 저장하지 않습니다(이용 건수만 집계하며, 과다 이용 방지를 위해 접속 IP를 서버 비밀키로 변환한 값을 기록 후 24시간이 지나면 1시간 이내에 삭제합니다). Anthropic은 받은 날부터 30일 이내 자동 삭제하며 모델 학습에 사용하지 않습니다. 다만 이용정책 위반으로 판정된 경우 최대 2년 보관될 수 있습니다.</li>
             <li><strong>이전 거부 방법 및 효과</strong>: 상담 기능을 이용하지 않으면 국외 이전이 이루어지지 않으며, 상품 구매 등 다른 서비스 이용에는 제한이 없습니다.</li>
           </ul>
           <p class="policy__note">
@@ -337,8 +319,8 @@
             개정 시 웹사이트 공지를 통해 사전 안내합니다.
           </p>
           <p class="policy__note">
-            <strong>공고일자</strong>: 2026년 11월 24일<br />
-            <strong>시행일자</strong>: 2026년 12월 1일 (직전 시행 2026년 11월 19일 — <a href="privacy_20261119.html">이전 판 보기</a>)
+            <strong>공고일자</strong>: 2026년 12월 5일<br />
+            <strong>시행일자</strong>: 2026년 12월 12일 (직전 시행 2026년 12월 1일 — <a href="privacy_20261201.html">이전 판 보기</a>)
           </p>
         </section>
 
